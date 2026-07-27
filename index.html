@@ -91,7 +91,16 @@ body::before {
   z-index: -1;
 }
 
-.wrap { max-width: 720px; margin: 0 auto; padding: 72px 26px 64px; width: 100%; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 72px 40px 64px; width: 100%; }
+
+/* Identity on the left, work on the right, so the width carries something
+   instead of leaving a narrow column stranded on a wide monitor. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  gap: 64px;
+  align-items: center;
+}
 
 /* ---------- header ---------- */
 
@@ -114,8 +123,8 @@ h1 {
 
 .intro {
   font-size: clamp(1.06rem, 2.2vw, 1.16rem);
-  max-width: 34ch;
-  margin: 0 0 3.2em;
+  max-width: 32ch;
+  margin: 0 0 2em;
   color: var(--body);
 }
 .intro strong { color: var(--ink); font-weight: 600; }
@@ -213,7 +222,7 @@ h1 {
 /* ---------- footer links ---------- */
 
 .links {
-  margin-top: 34px;
+  margin: 0;
   font-size: .93rem;
   display: flex;
   flex-wrap: wrap;
@@ -232,24 +241,37 @@ h1 {
   .project:hover .go span { transform: none; }
 }
 
+/* Below this the two columns have nothing to gain from sitting side by side */
+@media (max-width: 900px) {
+  .wrap { max-width: 640px; padding: 60px 28px 56px; }
+  .layout { grid-template-columns: 1fr; gap: 44px; }
+}
+
 @media (max-width: 600px) {
-  .wrap { padding: 52px 20px 48px; }
-  .intro { margin-bottom: 2.4em; }
+  .wrap { padding: 48px 20px 44px; }
   .project-body { padding: 20px 20px 22px; }
 }
 </style>
 </head>
 <body>
 <main class="wrap">
+<div class="layout">
 
-  <img class="mark" src="/icon-192.png" alt="" width="60" height="60">
+  <header class="bio">
+    <img class="mark" src="/icon-192.png" alt="" width="60" height="60">
+    <h1>zach7036</h1>
+    <p class="intro">
+      I build things for the Raspberry Pi and the web. Most of my time goes to
+      <strong>BirdNET-Pi Enhanced</strong>.
+    </p>
+    <p class="links">
+      <a href="https://github.com/zach7036/BirdNET-Pi-Enhanced-Version">BirdNET-Pi Enhanced on GitHub</a>
+      <span class="dot" aria-hidden="true">·</span>
+      <a href="https://github.com/zach7036">All repositories</a>
+    </p>
+  </header>
 
-  <h1>zach7036</h1>
-  <p class="intro">
-    I build things for the Raspberry Pi and the web. Most of my time goes to
-    <strong>BirdNET-Pi Enhanced</strong>.
-  </p>
-
+  <section class="work">
   <p class="label">Featured project</p>
 
   <a class="project" href="https://zach7036.github.io/BirdNET-Pi-Enhanced-Version/">
@@ -271,13 +293,9 @@ h1 {
       <span class="go">Visit the site <span aria-hidden="true">&rarr;</span></span>
     </div>
   </a>
+  </section>
 
-  <p class="links">
-    <a href="https://github.com/zach7036/BirdNET-Pi-Enhanced-Version">BirdNET-Pi Enhanced on GitHub</a>
-    <span class="dot" aria-hidden="true">·</span>
-    <a href="https://github.com/zach7036">All repositories</a>
-  </p>
-
+</div>
 </main>
 </body>
 </html>
