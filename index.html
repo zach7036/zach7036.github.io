@@ -10,6 +10,9 @@
 <meta property="og:title" content="zach7036 — Projects">
 <meta property="og:description" content="Projects by zach7036, including BirdNET-Pi Enhanced Version — a modern bird-monitoring platform for the Raspberry Pi.">
 <meta property="og:url" content="https://zach7036.github.io/">
+<meta property="og:image" content="https://zach7036.github.io/birdnet-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zach7036.github.io/birdnet-preview.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -28,102 +31,250 @@
 <style>
 :root {
   --teal: #0d7d78;
-  --teal-bright: #14a09a;
-  --ink: #14202b;
-  --body: #47606f;
-  --muted: #7b909e;
-  --ground: #f7f9f9;
+  --teal-soft: #14a09a;
+  --ink: #101b24;
+  --body: #4a6371;
+  --muted: #8299a6;
+  --ground: #f4f7f8;
+  --ground-2: #eaf1f1;
   --card: #ffffff;
-  --line: #dfe7e9;
-  --shadow: 0 1px 2px rgba(20,32,43,.05), 0 4px 16px rgba(20,32,43,.06);
+  --line: #dde7e9;
+  --chip: #eef5f5;
+  --shadow-sm: 0 1px 2px rgba(16, 27, 36, .04);
+  --shadow-lg: 0 2px 4px rgba(16, 27, 36, .04), 0 12px 32px rgba(16, 27, 36, .09);
+  --shadow-hover: 0 4px 8px rgba(16, 27, 36, .05), 0 20px 44px rgba(16, 27, 36, .13);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --teal: #3fb8b1;
-    --teal-bright: #55d0c8;
-    --ink: #e8eef1;
-    --body: #9fb2bd;
-    --muted: #6f8794;
-    --ground: #0f171e;
-    --card: #17222c;
-    --line: #26343f;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+    --teal: #46c2ba;
+    --teal-soft: #64d8d0;
+    --ink: #eaf1f4;
+    --body: #a3b6c0;
+    --muted: #748b98;
+    --ground: #0c141a;
+    --ground-2: #101c24;
+    --card: #15222c;
+    --line: #24343f;
+    --chip: #1b2b36;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+    --shadow-lg: 0 2px 4px rgba(0, 0, 0, .3), 0 12px 32px rgba(0, 0, 0, .38);
+    --shadow-hover: 0 4px 8px rgba(0, 0, 0, .35), 0 20px 48px rgba(0, 0, 0, .5);
   }
 }
+
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   min-height: 100vh;
   display: flex;
   align-items: center;
+  justify-content: center;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 17px;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--body);
   background: var(--ground);
   -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
 }
-.wrap { max-width: 640px; margin: 0 auto; padding: 56px 24px; width: 100%; }
+
+/* Soft teal glow behind the content so the page isn't a flat field */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(60rem 34rem at 50% -12%, color-mix(in srgb, var(--teal) 13%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--ground) 0%, var(--ground-2) 100%);
+  z-index: -1;
+}
+
+.wrap { max-width: 720px; margin: 0 auto; padding: 72px 26px 64px; width: 100%; }
+
+/* ---------- header ---------- */
+
+.mark {
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  display: block;
+  margin-bottom: 26px;
+  box-shadow: var(--shadow-sm);
+}
+
 h1 {
-  font-size: clamp(1.9rem, 5vw, 2.4rem);
-  letter-spacing: -.025em;
+  font-size: clamp(2.1rem, 5.5vw, 2.7rem);
+  letter-spacing: -.03em;
+  line-height: 1.1;
   color: var(--ink);
-  margin: 0 0 .3em;
+  margin: 0 0 .35em;
 }
-.intro { font-size: 1.06rem; margin: 0 0 2.6em; max-width: 46ch; }
-h2 {
+
+.intro {
+  font-size: clamp(1.06rem, 2.2vw, 1.16rem);
+  max-width: 34ch;
+  margin: 0 0 3.2em;
+  color: var(--body);
+}
+.intro strong { color: var(--ink); font-weight: 600; }
+
+/* ---------- section label ---------- */
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   text-transform: uppercase;
-  letter-spacing: .1em;
-  font-size: .74rem;
+  letter-spacing: .13em;
+  font-size: .715rem;
   font-weight: 700;
   color: var(--teal);
-  margin: 0 0 1em;
+  margin: 0 0 16px;
 }
+.label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line), transparent);
+}
+
+/* ---------- project card ---------- */
+
 .project {
   display: block;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 22px 24px;
-  box-shadow: var(--shadow);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
   text-decoration: none;
-  transition: transform .12s ease, border-color .12s ease;
+  transition: transform .18s cubic-bezier(.2, .7, .3, 1), box-shadow .18s ease, border-color .18s ease;
 }
-.project:hover { transform: translateY(-2px); border-color: var(--teal); }
-.project h3 { margin: 0 0 .3em; color: var(--ink); font-size: 1.16rem; }
-.project p { margin: 0 0 .9em; color: var(--body); font-size: .96rem; }
-.project .go { color: var(--teal); font-weight: 600; font-size: .92rem; }
-.links { margin-top: 2.6em; font-size: .95rem; }
-.links a { color: var(--teal); text-decoration: none; }
-.links a:hover { text-decoration: underline; }
-.sep { color: var(--muted); margin: 0 .6em; }
-:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .project:hover { transform: none; } }
+.project:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: color-mix(in srgb, var(--teal) 45%, var(--line));
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid var(--line);
+  background: var(--ground-2);
+}
+
+.project-body { padding: 24px 26px 26px; }
+
+.project h2 {
+  margin: 0 0 .35em;
+  color: var(--ink);
+  font-size: 1.26rem;
+  letter-spacing: -.015em;
+  line-height: 1.25;
+}
+
+.project p {
+  margin: 0 0 18px;
+  color: var(--body);
+  font-size: .97rem;
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.chip {
+  font-size: .76rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: var(--body);
+  background: var(--chip);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+.chip.accent {
+  color: var(--teal);
+  border-color: color-mix(in srgb, var(--teal) 32%, transparent);
+  background: color-mix(in srgb, var(--teal) 10%, transparent);
+}
+
+.go {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--teal);
+  font-weight: 650;
+  font-size: .95rem;
+}
+.go span { transition: transform .18s cubic-bezier(.2, .7, .3, 1); }
+.project:hover .go span { transform: translateX(4px); }
+
+/* ---------- footer links ---------- */
+
+.links {
+  margin-top: 34px;
+  font-size: .93rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+.links a { color: var(--body); text-decoration: none; border-bottom: 1px solid transparent; }
+.links a:hover { color: var(--teal); border-bottom-color: color-mix(in srgb, var(--teal) 40%, transparent); }
+.dot { color: var(--muted); }
+
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .project:hover { transform: none; }
+  .project:hover .go span { transform: none; }
+}
+
+@media (max-width: 600px) {
+  .wrap { padding: 52px 20px 48px; }
+  .intro { margin-bottom: 2.4em; }
+  .project-body { padding: 20px 20px 22px; }
+}
 </style>
 </head>
 <body>
 <main class="wrap">
 
+  <img class="mark" src="/icon-192.png" alt="" width="60" height="60">
+
   <h1>zach7036</h1>
   <p class="intro">
-    I build things for the Raspberry Pi and the web. Most of my time goes to BirdNET-Pi Enhanced.
+    I build things for the Raspberry Pi and the web. Most of my time goes to
+    <strong>BirdNET-Pi Enhanced</strong>.
   </p>
 
-  <h2>Featured project</h2>
+  <p class="label">Featured project</p>
 
   <a class="project" href="https://zach7036.github.io/BirdNET-Pi-Enhanced-Version/">
-    <h3>BirdNET-Pi Enhanced Version</h3>
-    <p>
-      Turn a Raspberry Pi into a 24/7 backyard bird observatory. Identifies birds by sound in
-      real time, with a modern dashboard, interactive analytics, weather-aware patterns, and
-      plain-English insights. Featured by BirdNET.
-    </p>
-    <span class="go">Visit the site &rarr;</span>
+    <img class="shot" src="/birdnet-preview.png"
+         alt="The BirdNET-Pi Enhanced dashboard, showing the most recent bird detected with its photo, station totals, and today's species"
+         width="1200" height="472" loading="eager">
+    <div class="project-body">
+      <h2>BirdNET-Pi Enhanced Version</h2>
+      <p>
+        Turn a Raspberry Pi into a 24/7 backyard bird observatory. Identifies birds by sound in
+        real time, with a modern dashboard, interactive analytics, weather-aware patterns, and
+        plain-English insights.
+      </p>
+      <div class="chips">
+        <span class="chip accent">Featured by BirdNET</span>
+        <span class="chip">Raspberry Pi</span>
+        <span class="chip">Open source</span>
+      </div>
+      <span class="go">Visit the site <span aria-hidden="true">&rarr;</span></span>
+    </div>
   </a>
 
   <p class="links">
     <a href="https://github.com/zach7036/BirdNET-Pi-Enhanced-Version">BirdNET-Pi Enhanced on GitHub</a>
-    <span class="sep">·</span>
+    <span class="dot" aria-hidden="true">·</span>
     <a href="https://github.com/zach7036">All repositories</a>
   </p>
 
