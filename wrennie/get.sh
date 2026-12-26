@@ -15,8 +15,7 @@ set -euo pipefail
 
 # (Everything is in here, and the last line runs it: a download cut short does nothing.)
 main() {
-  # The repository, by the name it had when this was written: GitHub forwards it once it is renamed.
-  local releases="https://api.github.com/repos/zach7036/BirdNET-Pi-Enhanced-Version/releases?per_page=100"
+  local releases="https://api.github.com/repos/zach7036/Wrennie/releases?per_page=100"
   local found version base name need=()
 
   stop() { printf '\n\033[31mStopped:\033[0m %s\n' "$*" >&2; exit 1; }
@@ -46,7 +45,7 @@ main() {
   fetch 60 "$releases" "$WORK/releases.json" \
     || stop "GitHub, where Wrennie is downloaded from, couldn't be reached. Check that this computer is online, then try again. Nothing was changed."
   # Wrennie's own newest release, out for everyone: not a draft or a trial, tagged with a version
-  # number, and carrying that version's bundle (the repository holds BirdNET-Pi Enhanced's as well).
+  # number, and carrying that version's bundle.
   found="$(python3 - "$WORK/releases.json" <<'PY'
 import json
 import re
