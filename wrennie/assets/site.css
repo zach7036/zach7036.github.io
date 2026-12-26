@@ -69,19 +69,26 @@ p:last-child { margin-bottom: 0; }
 .btn-line:hover { border-color: var(--ink-3); filter: none; }
 .row { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* Home */
-.hero { padding: clamp(44px, 6vw, 84px) 0 0; text-align: center; }
-.hero h1 { max-width: 15ch; margin: 0 auto 20px; }
-.hero .lede { max-width: 35em; margin: 0 auto 30px; }
-.hero .row { justify-content: center; }
-.hero .small { margin: 20px 0 0; }
-.shots { position: relative; margin: clamp(36px, 5vw, 60px) auto 0; padding: 0 0 clamp(48px, 7vw, 90px); }
+/* Home: the words beside the pictures, both in sight when the page opens. The pictures reach past the
+   page's column toward the window's edge, so they are large; on a narrow window they come under the words. */
+.hero { padding: clamp(28px, 3.6vw, 56px) 0 clamp(44px, 5vw, 76px); overflow-x: clip; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 410px) minmax(0, 1fr); gap: clamp(28px, 3.6vw, 56px); align-items: center; }
+.hero h1 { margin: 0 0 18px; font-size: clamp(40px, 4.3vw, 60px); }
+.hero .lede { margin: 0 0 26px; }
+.hero .small { margin: 18px 0 0; text-wrap: balance; }
+.shots { position: relative; margin-right: calc(-1 * clamp(0px, 50vw - 612px, 230px)); padding: 0 0 clamp(20px, 2.6vw, 40px); }
 .screen { overflow: hidden; border: 1px solid var(--line-2); border-radius: 18px; background: var(--paper); box-shadow: var(--shadow); }
 .screen img { width: 100%; }
 .phone { overflow: hidden; border: 7px solid var(--deep); border-radius: 36px; background: var(--deep); box-shadow: var(--shadow); }
 .phone img { width: 100%; border-radius: 29px; }
-.shots .screen { width: 91%; }
-.shots .phone { position: absolute; right: 0; bottom: clamp(8px, 2vw, 28px); width: clamp(110px, 21%, 246px); }
+.shots .screen { width: 93%; }
+.shots .phone { position: absolute; right: 0; bottom: 0; width: clamp(104px, 22%, 210px); border-width: 6px; border-radius: 30px; }
+.shots .phone img { border-radius: 24px; }
+@media (max-width: 940px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hero .says { max-width: 36em; }
+  .shots { margin-right: 0; }
+}
 
 .part { padding: clamp(56px, 7.5vw, 104px) 0; }
 .part.ruled { border-top: 1px solid var(--line); }
