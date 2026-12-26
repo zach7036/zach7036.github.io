@@ -49,17 +49,28 @@
 <h2>Step by step</h2>
 <ol class="steps">
 <li><h3>Prepare the card</h3>
-<p>In <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a>, choose your Pi, then <b>Raspberry Pi OS (other)</b> and <b>Raspberry Pi OS Lite (64-bit)</b>. Before writing, fill in its settings:</p>
-<ul><li>A hostname, like <code>wrennie</code></li><li>A username and a password, to sign in to the Pi</li><li>Your Wi-Fi, unless you’ll use a cable</li><li>Your time zone</li><li>SSH turned on</li></ul></li>
+<p>In <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a>, choose your Pi, then <b>Raspberry Pi OS (other)</b> and <b>Raspberry Pi OS Lite (64-bit)</b>, then your card. It asks for a few settings:</p>
+<ul><li><b>Hostname:</b> a name for the Pi, like <code>wrennie</code>.</li>
+<li><b>Localisation:</b> your nearest capital city, and your time zone.</li>
+<li><b>User:</b> a username and a password for the Pi. Write them down.</li>
+<li><b>Wi-Fi:</b> your network, unless you’ll use a cable.</li>
+<li><b>Remote access:</b> nothing to do here.</li>
+<li><b>Raspberry Pi Connect:</b> turn it on, and press <b>Open Raspberry Pi Connect</b>. Sign in there, or make a free account, then press <b>Create auth key and launch Raspberry Pi Imager</b>. This lets you open the Pi in your browser in step 3.</li></ul>
+<p>Then write the card.</p></li>
 <li><h3>Plug in the microphone and start the Pi</h3>
-<p>Give it a few minutes the first time. Outside is best for the microphone, out of the rain and the wind, and away from fans and air conditioners.</p></li>
-<li><h3>Sign in to the Pi</h3>
-<p>Open Terminal on a Mac, or PowerShell on Windows. Use the username and hostname you chose:</p><div class="cmd"><code>ssh yourname@wrennie.local</code></div></li>
-<li><h3>Run the installer</h3><div class="cmd"><code>curl -fsSL https://zach7036.github.io/wrennie/get.sh | sudo bash</code></div>
-<p>It checks the computer first, says what it will do, and waits for your yes. Most of the time goes to downloading, about 200 MB of it BirdNET. On a slow connection, give it a while.</p></li>
+<p>Do this within six hours, while its link to your Raspberry Pi account is still good. Give it a few minutes the first time. Outside is best for the microphone, out of the rain and the wind, and away from fans and air conditioners.</p></li>
+<li><h3>Open the Pi in your browser</h3>
+<p>Go to <a href="https://connect.raspberrypi.com">connect.raspberrypi.com</a> and sign in. Under <b>Devices</b>, press <b>Connect</b> next to your Pi. A window opens where you can type to it. <a href="help.html#not-listed">My Pi isn’t there</a></p></li>
+<li><h3>Run the installer</h3>
+<p>Copy this line, paste it into that window with a right-click or Shift + Insert, and press Enter:</p><div class="cmd"><code>curl -fsSL https://zach7036.github.io/wrennie/get.sh | sudo bash</code></div>
+<p>If it asks for a password, it is the one you chose for the Pi. Nothing shows while you type it.</p>
+<p>It checks the computer, says what it will do, and waits for your yes. Most of the time goes to downloading, about 200 MB of it BirdNET. Keep the window open until it is done.</p></li>
 <li><h3>Open Wrennie</h3>
-<p>The last lines say which address to open, like <code>http://wrennie.local:8390</code>, and give you a <b>setup code</b>. Open it on any computer or phone on the same network, enter the code, and make your account. Five short steps later it is listening.</p></li>
+<p>The installer ends with a link, like <code>http://wrennie.local:8390/setup#code=ABCD-2345</code>. Open it on any computer or phone on the same network as the Pi. Your setup code is already in it, so you only choose a name and a password. Five short steps later it is listening.</p></li>
 </ol>
+<details id="ssh"><summary>My Pi is already set up, or I’d rather use SSH</summary><div class="answer">
+<p>Open Terminal on a Mac, or PowerShell on Windows, and sign in with the Pi’s username and hostname. Then carry on from step 4.</p><div class="cmd"><code>ssh yourname@wrennie.local</code></div>
+<p>For a new card, turn on <b>Enable SSH</b> in Imager, under Remote access, with <b>Use password authentication</b>. You can leave Raspberry Pi Connect off.</p></div></details>
 </section>
 <section id="first-day">
 <h2>The first day</h2>

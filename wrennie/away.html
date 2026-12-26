@@ -43,7 +43,7 @@
 <h2>Setting it up</h2>
 <ol class="steps">
 <li><h3>Make a Tailscale account</h3><p>At <a href="https://tailscale.com">tailscale.com</a>. Install its app on your phone and sign in there.</p></li>
-<li><h3>Install it on the Pi</h3><p>Sign in to the Pi over SSH, then run these one at a time. The second shows a link: open it, and sign in with the same account.</p><div class="cmd"><code>curl -fsSL https://tailscale.com/install.sh | sh</code></div><div class="cmd"><code>sudo tailscale up</code></div></li>
+<li><h3>Install it on the Pi</h3><p>Open the Pi with Raspberry Pi Connect or over SSH, as you did to install Wrennie. Then run these one at a time. The second shows a link: open it, and sign in with the same account.</p><div class="cmd"><code>curl -fsSL https://tailscale.com/install.sh | sh</code></div><div class="cmd"><code>sudo tailscale up</code></div></li>
 <li><h3>Give Wrennie its address</h3><div class="cmd"><code>sudo tailscale serve --bg 8390</code></div><p>The first time, it may show a link to turn on https. Open it, turn it on, and run the line again. It then prints an address that ends in <code>.ts.net</code>.</p></li>
 <li><h3>Open that address on your phone</h3><p>Tailscale has to be on. Sign in to Wrennie as you do at home.</p></li>
 <li><h3>Tell Wrennie about it</h3><p>Paste the address into Settings → Station → Its web address. Then the links in your alerts open from anywhere.</p></li>

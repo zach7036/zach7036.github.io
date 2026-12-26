@@ -160,7 +160,7 @@ tbody th { font-weight: 600; }
 .compare table { min-width: 720px; }
 .compare th:first-child { width: 22%; }
 
-details { border-bottom: 1px solid var(--line); }
+details { border-bottom: 1px solid var(--line); scroll-margin-top: 92px; }
 details:first-of-type { border-top: 1px solid var(--line); }
 summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 12px 0; font-weight: 600; cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }

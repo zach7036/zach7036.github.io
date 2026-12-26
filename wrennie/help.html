@@ -49,9 +49,10 @@
 </section>
 <section id="open">
 <h2>Opening Wrennie</h2>
+<details id="not-listed"><summary>My Pi isn’t listed on connect.raspberrypi.com</summary><div class="answer"><p>Give it ten minutes after its first start. It has to be online, so check the Wi-Fi name and password you gave Imager, or plug in a cable.</p><p>The link to your account runs out six hours after you make it. If that has passed, <a href="install.html#steps">prepare the card again</a>. Imager remembers your settings, so only the Raspberry Pi Connect step is new.</p></div></details>
 <details id="no-page"><summary>The address won’t open</summary><div class="answer"><p>Use the Pi’s number in place of its name. Your router lists it, or run this on the Pi:</p><div class="cmd"><code>hostname -I</code></div><p>Then open <code>http://192.168.1.20:8390</code>, with your number in it. If that doesn’t work either, see whether Wrennie is running:</p><div class="cmd"><code>systemctl status wrennie</code></div></div></details>
 <details id="password"><summary>I forgot my password</summary><div class="answer"><p>Another admin can set a new one for you in Settings → People &amp; sharing. If there isn’t one, set it on the Pi, with your sign-in name:</p><div class="cmd"><code>sudo wrennie user list</code></div><div class="cmd"><code>sudo wrennie user passwd YOUR-NAME</code></div></div></details>
-<details id="code"><summary>I closed the installer and lost the setup code</summary><div class="answer"><p>It is saved on the Pi:</p><div class="cmd"><code>sudo cat /var/lib/wrennie/setup-code</code></div></div></details>
+<details id="code"><summary>I closed the installer and lost the setup code</summary><div class="answer"><p>It is saved on the Pi. This shows it:</p><div class="cmd"><code>sudo cat /var/lib/wrennie/setup-code</code></div><p>Then open <code>http://wrennie.local:8390</code>, with your Pi’s name in it, and enter the code there.</p></div></details>
 <details id="away-help"><summary>I want to open it when I’m not home</summary><div class="answer"><p>See <a href="away.html">Away from home</a>. Please don’t open a port on your router for it.</p></div></details>
 </section>
 <section id="alerts">
