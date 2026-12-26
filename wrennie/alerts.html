@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bird alerts on this computer</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f4efe3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1712" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="small-page">
+<main>
+<p class="brand"><svg viewBox="150 142 995 995" aria-hidden="true"><path fill-rule="evenodd" d="M228 818 L669 329 C714 279 766 255 821 255 C893 255 956 302 974 373 L1069 402 L974 457 L974 583 C974 709 894 818 785 818 L785 615 L590 818 Z M900 391 A33.5 33.5 0 1 0 833 391 A33.5 33.5 0 1 0 900 391 Z"/><path d="M590 818 H785 L610 1024 H414 Z"/></svg>Wrennie</p>
+<h1>Bird alerts on this computer</h1>
+<noscript><p class="lede">This page needs JavaScript.</p></noscript>
+<div id="ask" hidden>
+<p class="lede">Your station at <b id="where"></b> would like to show you alerts here.</p>
+<button class="btn btn-ink" id="turn-on" type="button">Turn on alerts</button>
+<p id="told" role="alert" hidden></p>
+<p>Your browser will ask if that’s OK. Choose <b>Allow</b>, and this window closes by itself.</p>
+<p class="small">Why this window? Browsers only allow alerts from secure websites, so Wrennie’s website asks for your station. Your alerts don’t go through it.</p>
+</div>
+<p class="lede" id="done" role="status" hidden>Alerts are on. You can close this window.</p>
+<p class="lede" id="lost" hidden>This page opens from your station: Settings → Notifications → This computer.</p>
+</main>
+<script src="assets/alerts.js"></script>
+</body>
+</html>
