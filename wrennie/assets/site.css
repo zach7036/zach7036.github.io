@@ -199,3 +199,15 @@ figcaption { margin-top: 12px; color: var(--ink-3); font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { .top nav, .cmd button, .foot nav { display: none; } }
+
+/* The comparison on a phone: each line's name, with the two answers side by side under it. */
+@media (max-width: 720px) {
+  .compare table { min-width: 0; display: block; font-size: 15px; }
+  .compare thead, .compare tbody { display: block; }
+  .compare thead { position: sticky; top: 0; background: var(--paper); }
+  .compare tr { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .compare thead tr { border-bottom: 2px solid var(--ink); }
+  .compare th, .compare td { padding: 0; border: 0; }
+  .compare th:first-child { grid-column: 1 / -1; width: auto; }
+  .compare thead th:first-child { display: none; }
+}
