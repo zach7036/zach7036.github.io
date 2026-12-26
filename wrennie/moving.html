@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving from BirdNET-Pi Enhanced to Wrennie</title>
+<meta name="description" content="Move your BirdNET-Pi or BirdNET-Pi Enhanced station to Wrennie in one go: what comes with you, what works differently, and how to go back.">
+<link rel="canonical" href="https://zach7036.github.io/wrennie/moving.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wrennie">
+<meta property="og:title" content="Moving from BirdNET-Pi Enhanced to Wrennie">
+<meta property="og:description" content="Move your BirdNET-Pi or BirdNET-Pi Enhanced station to Wrennie in one go: what comes with you, what works differently, and how to go back.">
+<meta property="og:url" content="https://zach7036.github.io/wrennie/moving.html">
+<meta property="og:image" content="https://zach7036.github.io/wrennie/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4efe3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1712" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="./"><svg viewBox="150 142 995 995" aria-hidden="true"><path fill-rule="evenodd" d="M228 818 L669 329 C714 279 766 255 821 255 C893 255 956 302 974 373 L1069 402 L974 457 L974 583 C974 709 894 818 785 818 L785 615 L590 818 Z M900 391 A33.5 33.5 0 1 0 833 391 A33.5 33.5 0 1 0 900 391 Z"/><path d="M590 818 H785 L610 1024 H414 Z"/></svg>Wrennie</a>
+<nav aria-label="Main"><a href="features.html">Features</a><a href="install.html">Install</a><a href="moving.html" aria-current="page">Moving from Enhanced</a><a href="compare.html">Compare</a><a href="help.html">Help</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+<div class="page-head"><h1>Moving from <span class="nb">BirdNET-Pi</span> Enhanced</h1><p class="lede">Your history, recordings and settings come with you. Enhanced is stopped, never removed, and one button goes back to it.</p></div>
+<div class="read"><nav class="on-page" aria-label="On this page"><a href="#can-mine">Can my Pi run it?</a><a href="#how">How to move</a><a href="#comes">What comes with you</a><a href="#different">What works differently</a><a href="#old-recordings">Your old recordings, and a full card</a><a href="#back">Going back</a><a href="#new-pi">To a new Pi or a new card</a></nav><div class="words">
+<section id="can-mine">
+<h2>Can my Pi run it?</h2>
+<div class="scroll" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Your Pi</th><th scope="col">Wrennie</th></tr></thead><tbody>
+<tr><th scope="row">Raspberry Pi 5</th><td>Yes. This is what it has been run on.</td></tr>
+<tr><th scope="row">Raspberry Pi 4 or 400, 2 GB or more</th><td>It should. With 2 GB it uses BirdNET’s lighter version, which is a little less sure of what it hears.</td></tr>
+<tr><th scope="row">Raspberry Pi 4 with 1 GB</th><td>No. There isn’t enough memory.</td></tr>
+<tr><th scope="row">Raspberry Pi 3B+, Zero 2 W</th><td>No. Stay on Enhanced, which still gets updates.</td></tr>
+</tbody></table></div>
+<p>It also needs 64-bit Raspberry Pi OS, Bookworm or newer. If yours is Bullseye, prepare a new card and bring your station over <a href="#new-pi">from a backup</a>.</p>
+</section>
+<section id="how">
+<h2>How to move</h2>
+<h3>From Enhanced’s own page</h3>
+<ol><li>Update Enhanced to v2.9.0 or newer: Settings → System Controls → Update.</li>
+<li>Open <b>Settings → Move to Wrennie</b>. It says whether your Pi can run it, and what will happen.</li>
+<li>Press the button. The page shows how far it has got, and opens Wrennie when it is done.</li></ol>
+<h3>From a terminal</h3>
+<p>This also works for other versions of BirdNET-Pi. Sign in to the Pi over SSH, then:</p><div class="cmd"><code>curl -fsSL https://zach7036.github.io/wrennie/get.sh | sudo bash</code></div>
+<p>Your station isn’t listening for a few minutes while Wrennie takes over the microphone. Afterwards the address you already use opens Wrennie.</p>
+<p>Not ready to switch? This installs Wrennie next to Enhanced, which keeps running. You can switch over later, in Wrennie’s Settings → Advanced:</p><div class="cmd"><code>curl -fsSL https://zach7036.github.io/wrennie/get.sh | sudo bash -s -- --beside</code></div>
+</section>
+<section id="comes">
+<h2>What comes with you</h2>
+<ul>
+<li>Every detection, with its recording. The recordings play from where they are now.</li>
+<li>Your answers in Review, your favorites and your notes.</li>
+<li>The weather it recorded.</li>
+<li>Every setting you had changed, put where it belongs in Wrennie: your station’s place, microphone, alerts and quiet hours, and the birds you included or excluded.</li>
+</ul>
+<p>Passwords don’t come over: a camera’s, Home Assistant’s, or the one you signed in with. Wrennie lists where to enter each one again. If your station listens only to cameras, Wrennie is installed next to Enhanced, and you switch over once you’ve entered their passwords.</p>
+</section>
+<section id="different">
+<h2>What works differently</h2>
+<ul>
+<li><b>BirdNET is newer.</b> Wrennie uses BirdNET+ V3.0. Its scores aren’t the same as the old model’s, so leave the starting score at 0.70 for a week before you change it.</li>
+<li><b>A new bird may wait for your yes.</b> If it is unusual for your area, it is in Review and doesn’t count yet.</li>
+<li><b>Alerts come once per visit</b> at most. During quiet hours they are held and sent together afterwards. Enhanced dropped them.</li>
+<li><b>BirdWeather gets one entry per song,</b> with its own short recording and no voices.</li>
+<li><b>You sign in with your own account,</b> and so does anyone you let in. There is no terminal or file manager in the browser.</li>
+<li><b>Programs that used Enhanced’s <code>/api/v1</code></b> need Wrennie’s own API and a token, from Settings → People &amp; sharing.</li>
+</ul>
+</section>
+<section id="old-recordings">
+<h2>Your old recordings, and a full card</h2>
+<p>Enhanced keeps its disk nearly full: when a new recording needs room, it deletes the sound of its oldest one. Wrennie needs about 1 GB, so on a card like that, some of the oldest recordings are deleted to make room. The page and the installer tell you about how much, and ask first.</p>
+<p>Only the sound is deleted. Every detection stays in your history. Recordings you locked or pinned, and the best one of each bird, are never deleted.</p>
+<p>Before you ever remove Enhanced, press <b>Keep copies here</b> in Settings → Advanced, so its recordings stay with Wrennie.</p>
+</section>
+<section id="back">
+<h2>Going back</h2>
+<p>In Wrennie, open <b>Settings → Advanced</b> and press <b>Go back to BirdNET-Pi Enhanced</b>. It starts again as it was, at the address it had. What Wrennie heard meanwhile stays in Wrennie and isn’t copied into Enhanced. You can switch again whenever you like.</p>
+<p>If you can’t open Wrennie, do the same from a terminal:</p><div class="cmd"><code>sudo /opt/wrennie/current/venv/bin/python -m wrennie.switch back</code></div>
+</section>
+<section id="new-pi">
+<h2>To a new Pi or a new card</h2>
+<ol><li>In Enhanced, download a backup: Settings → System Controls → Backup data. (In other versions of BirdNET-Pi, that menu is called Tools.)</li>
+<li><a href="install.html">Install Wrennie</a> on the new Pi or card.</li>
+<li>In Wrennie, open Settings → Advanced → Coming from BirdNET-Pi and choose that file. Its recordings are copied over with the rest.</li></ol>
+</section>
+</div></div></div>
+</main>
+<footer class="foot"><div class="wrap">
+<nav aria-label="More"><a href="features.html">Features</a><a href="install.html">Install</a><a href="moving.html">Moving from Enhanced</a><a href="compare.html">Compare</a><a href="away.html">Away from home</a><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="credits.html">Credits</a><a href="https://github.com/zach7036/BirdNET-Pi-Enhanced-Version">GitHub</a><a href="https://zach7036.github.io/BirdNET-Pi-Enhanced-Version/">BirdNET-Pi Enhanced</a></nav>
+<p>Copyright 2026 Zach Waddle. Wrennie is source-available and free for noncommercial use, under the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial License 1.0.0</a>. Birds are named by BirdNET+ V3.0, from the K. Lisa Yang Center for Conservation Bioacoustics at the Cornell Lab of Ornithology and Chemnitz University of Technology. Wrennie isn’t made or endorsed by the BirdNET team.</p>
+</div></footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
