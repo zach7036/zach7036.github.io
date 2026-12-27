@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wrennie Privacy: What Stays Home and What It Looks Up</title>
-<meta name="description" content="What Wrennie keeps on your Raspberry Pi, every outside service it contacts, what each one is told, and how to turn it off.">
+<title>Wrennie Privacy: What Stays at Home and What Goes Online</title>
+<meta name="description" content="What Wrennie keeps on your Raspberry Pi, which online services it uses, what it sends to each one, and how to turn them off.">
 <link rel="canonical" href="https://zach7036.github.io/wrennie/privacy.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wrennie">
-<meta property="og:title" content="Wrennie Privacy: What Stays Home and What It Looks Up">
-<meta property="og:description" content="What Wrennie keeps on your Raspberry Pi, every outside service it contacts, what each one is told, and how to turn it off.">
+<meta property="og:title" content="Wrennie Privacy: What Stays at Home and What Goes Online">
+<meta property="og:description" content="What Wrennie keeps on your Raspberry Pi, which online services it uses, what it sends to each one, and how to turn them off.">
 <meta property="og:url" content="https://zach7036.github.io/wrennie/privacy.html">
 <meta property="og:image" content="https://zach7036.github.io/wrennie/assets/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -32,45 +32,45 @@
 </div></header>
 <main id="main">
 <div class="wrap">
-<div class="page-head"><h1>Privacy</h1><p class="lede">What your station hears stays on your station. This page lists everything it asks the internet for.</p></div>
-<div class="read"><nav class="on-page" aria-label="On this page"><a href="#stays">What stays at home</a><a href="#voices">People’s voices</a><a href="#asks">What it asks the internet for</a><a href="#choose">Only if you turn it on</a><a href="#site">This website</a></nav><div class="words">
+<div class="page-head"><h1>Privacy</h1><p class="lede">What your station hears stays on your station. This page lists every online service Wrennie uses and what it sends.</p></div>
+<div class="read"><nav class="on-page" aria-label="On this page"><a href="#stays">What stays at home</a><a href="#voices">People’s voices</a><a href="#asks">What it uses the internet for</a><a href="#choose">Only if you turn it on</a><a href="#site">This website</a></nav><div class="words">
 <section id="stays">
 <h2>What stays at home</h2>
-<p>Every detection, recording, answer, note and account is on your Pi. There is no Wrennie server, and nobody but you can see what your station hears. It doesn’t report how you use it, not even that it was installed.</p>
+<p>Your detections, recordings, answers, notes and accounts are all stored on your Pi. There is no Wrennie server, and only you and the people you invite can see what your station hears. Wrennie doesn’t report how you use it, or even that you installed it.</p>
 </section>
 <section id="voices">
 <h2>People’s voices</h2>
-<p>BirdNET also recognizes speech. When it hears someone talking, Wrennie drops the birds heard with it and keeps no recording of that moment. This is on from the start (Settings → Detection → Leave out recordings with voices). No filter is perfect, so think about what your microphone can reach, and tell the people it might hear. In some places the law asks you to.</p>
-<p>Listening live is different. Anyone signed in, or with a share link that allows it, hears what the microphone hears, voices too. To turn that off, go to Settings → Listening → Let people hear the microphone.</p>
+<p>BirdNET also recognizes speech. When someone is talking, Wrennie leaves out any birds heard at that moment and doesn’t save a recording. This is on by default (Settings → Detection → Leave out recordings with voices). No filter is perfect, so think about what your microphone can pick up, and let people know if it might hear them. In some places, the law requires this.</p>
+<p>Listening live is different. Anyone who’s signed in, or who has a share link that allows it, can hear everything the microphone hears, including voices. To turn this off, go to Settings → Listening → Let people hear the microphone.</p>
 </section>
 <section id="asks">
-<h2>What it asks the internet for</h2>
-<div class="scroll" tabindex="0" role="group" aria-label="Table"><table style="min-width:600px"><thead><tr><th scope="col">What for</th><th scope="col">Who is asked, and what they are told</th><th scope="col">To turn it off</th></tr></thead><tbody>
-<tr><th scope="row">The BirdNET model</th><td>Zenodo and GitHub, once, for the download. Your location isn’t sent.</td><td>Needed to name birds</td></tr>
-<tr><th scope="row">New versions</th><td>GitHub, once a day. Nothing about your station.</td><td>Station → Updates</td></tr>
-<tr><th scope="row">Photos and a few words</th><td>Wikipedia and Wikimedia Commons, once for each bird: the bird’s name.</td><td>Settings → Recordings &amp; photos</td></tr>
-<tr><th scope="row">The weather</th><td>Open-Meteo, every hour: your location, rounded to about a kilometer (over half a mile).</td><td>Settings → Station</td></tr>
+<h2>What it uses the internet for</h2>
+<div class="scroll" tabindex="0" role="group" aria-label="Table"><table style="min-width:600px"><thead><tr><th scope="col">Purpose</th><th scope="col">Online service, and what it’s sent</th><th scope="col">Where to turn it off</th></tr></thead><tbody>
+<tr><th scope="row">The BirdNET model</th><td>Zenodo and GitHub, once, to download the model. Your location isn’t sent.</td><td>Needed to identify birds</td></tr>
+<tr><th scope="row">New versions</th><td>GitHub, once a day. Nothing about your station is sent.</td><td>Settings → Advanced</td></tr>
+<tr><th scope="row">Bird photos and descriptions</th><td>Wikipedia and Wikimedia Commons, once for each bird. Only the bird’s name is sent.</td><td>Settings → Recordings &amp; photos</td></tr>
+<tr><th scope="row">Weather</th><td>Open-Meteo, every hour. Only your approximate location is sent, rounded to about a kilometer (over half a mile).</td><td>Settings → Station</td></tr>
 </tbody></table></div>
-<p>Each of them sees your internet address, as any website does. During installation, the Pi also downloads software from Debian and the Python Package Index.</p>
+<p>Like any website you visit, each of these services can see your internet address. During installation, the Pi also downloads software from Debian and the Python Package Index.</p>
 </section>
 <section id="choose">
 <h2>Only if you turn it on</h2>
 <ul>
-<li><b>Alerts</b> go through the service you choose: the bird, the time, how sure it was, and its photo if you want. Alerts on a phone or computer go through the maker of its browser (Apple, Google, Microsoft or Mozilla), locked so that only that phone or computer can read them. Emails go through your own Gmail account.</li>
-<li><b>BirdWeather</b> gets your detections with their recordings, for its public map.</li>
-<li><b>Share links</b> show what you chose to share to anyone who has the link, until you turn it off.</li>
-<li><b>Home Assistant</b> is asked inside your own network.</li>
+<li><b>Alerts</b> are sent through the service you choose. They include the bird, the time, how certain BirdNET was, and a photo if you want one. Alerts on a phone or computer are delivered by the company that makes its browser (Apple, Google, Microsoft or Mozilla). They’re encrypted, so only that phone or computer can read them. Emails are sent from your own Gmail account.</li>
+<li><b>BirdWeather</b> gets your detections and their recordings for its public map.</li>
+<li><b>Share links</b> let anyone who has the link see what you chose to share, until you turn the link off.</li>
+<li><b>Home Assistant</b> gets your detections at the address you enter, which is usually on your own network.</li>
 </ul>
 </section>
 <section id="site">
 <h2>This website</h2>
-<p>It sets no cookies and has no analytics, ads or outside fonts. It is hosted by GitHub Pages, and GitHub records visitors’ internet addresses for security, as its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a> says.</p>
+<p>This website doesn’t use cookies, analytics, ads or outside fonts. It’s hosted on GitHub Pages, and GitHub records visitors’ internet addresses for security, as described in its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>.</p>
 </section>
 </div></div></div>
 </main>
 <footer class="foot"><div class="wrap">
 <nav aria-label="More"><a href="features.html">Features</a><a href="install.html">Install</a><a href="moving.html">Moving from Enhanced</a><a href="compare.html">Compare</a><a href="away.html">Away from home</a><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="credits.html">Credits</a><a href="https://github.com/zach7036/Wrennie">GitHub</a><a href="https://zach7036.github.io/BirdNET-Pi-Enhanced-Version/">BirdNET-Pi Enhanced</a></nav>
-<p>Copyright 2026 Zach Waddle. Wrennie is source-available and free for noncommercial use, under the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial License 1.0.0</a>. Birds are named by BirdNET+ V3.0, from the K. Lisa Yang Center for Conservation Bioacoustics at the Cornell Lab of Ornithology and Chemnitz University of Technology. Wrennie isn’t made or endorsed by the BirdNET team.</p>
+<p>Copyright 2026 Zach Waddle. Wrennie is source-available and free for noncommercial use, under the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial License 1.0.0</a>. Birds are identified by BirdNET+ V3.0, from the K. Lisa Yang Center for Conservation Bioacoustics at the Cornell Lab of Ornithology and Chemnitz University of Technology. Wrennie isn’t made or endorsed by the BirdNET team.</p>
 </div></footer>
 <script src="assets/site.js" defer></script>
 </body>

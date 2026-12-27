@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install Wrennie on a Raspberry Pi</title>
-<meta name="description" content="Set up Wrennie on a Raspberry Pi 4 or 5 with one line: what you need, preparing the card, running the installer, and your first birds.">
+<meta name="description" content="How to set up Wrennie on a Raspberry Pi 4 or 5 with one command: what you need, preparing the card, running the installer, and your first day.">
 <link rel="canonical" href="https://zach7036.github.io/wrennie/install.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wrennie">
 <meta property="og:title" content="Install Wrennie on a Raspberry Pi">
-<meta property="og:description" content="Set up Wrennie on a Raspberry Pi 4 or 5 with one line: what you need, preparing the card, running the installer, and your first birds.">
+<meta property="og:description" content="How to set up Wrennie on a Raspberry Pi 4 or 5 with one command: what you need, preparing the card, running the installer, and your first day.">
 <meta property="og:url" content="https://zach7036.github.io/wrennie/install.html">
 <meta property="og:image" content="https://zach7036.github.io/wrennie/assets/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -32,18 +32,18 @@
 </div></header>
 <main id="main">
 <div class="wrap">
-<div class="page-head"><h1>Install Wrennie</h1><p class="lede">One line on a Raspberry Pi. It shows what it will do, and asks before doing it.</p></div>
-<div class="read"><nav class="on-page" aria-label="On this page"><a href="#need">What you need</a><a href="#steps">Step by step</a><a href="#first-day">The first day</a><a href="#check-first">Look before you run it</a><a href="#updates">Updates</a><a href="#remove">Removing it</a></nav><div class="words">
+<div class="page-head"><h1>Install Wrennie</h1><p class="lede">You can install Wrennie on a Raspberry Pi with one command. The installer shows what it will do and asks before it starts.</p></div>
+<div class="read"><nav class="on-page" aria-label="On this page"><a href="#need">What you need</a><a href="#steps">Step by step</a><a href="#first-day">The first day</a><a href="#check-first">Read the script first</a><a href="#updates">Updates</a><a href="#remove">Removing Wrennie</a></nav><div class="words">
 <section id="need">
 <h2>What you need</h2>
 <div class="scroll" tabindex="0" role="group" aria-label="Table"><table><tbody>
-<tr><th scope="row">Computer</th><td>A Raspberry Pi 5, 4 or 400 with 2 GB of memory or more. 4 GB is better. It has been run on a Raspberry Pi 5. Other 64-bit Debian computers should work as well.</td></tr>
-<tr><th scope="row">System</th><td>64-bit Raspberry Pi OS, Bookworm or newer. The Lite version is enough.</td></tr>
-<tr><th scope="row">Storage</th><td>A 32 GB card or larger, with 1 GB free for Wrennie itself. Recordings use the rest.</td></tr>
-<tr><th scope="row">Microphone</th><td>One on USB, or a camera on your network that has sound (RTSP).</td></tr>
+<tr><th scope="row">Computer</th><td>A Raspberry Pi 5, 4 or 400 with 2 GB of memory or more (4 GB is better). Wrennie has been tested on a Raspberry Pi 5. Other 64-bit Debian computers should also work.</td></tr>
+<tr><th scope="row">System</th><td>64-bit Raspberry Pi OS, Bookworm or newer. The Lite version works fine.</td></tr>
+<tr><th scope="row">Storage</th><td>A 32 GB card or larger. Wrennie itself needs about 1 GB, and the rest is for your recordings.</td></tr>
+<tr><th scope="row">Microphone</th><td>A USB microphone, or a network camera that has sound (RTSP).</td></tr>
 </tbody></table></div>
-<p>A Raspberry Pi 3, a Zero 2 W, or any board with 1 GB of memory doesn’t have enough memory for the new BirdNET model. <a href="https://zach7036.github.io/BirdNET-Pi-Enhanced-Version/">BirdNET-Pi Enhanced</a> runs on a 3B+ and a Zero 2 W, and still gets updates.</p>
-<p class="note">Already have BirdNET-Pi or BirdNET-Pi Enhanced on that Pi? See <a href="moving.html">Moving from Enhanced</a> first. The same line moves your station.</p>
+<p>Wrennie doesn’t run on a Raspberry Pi 3, a Zero 2 W or any board with 1 GB of memory, because the new BirdNET model needs more. <a href="https://zach7036.github.io/BirdNET-Pi-Enhanced-Version/">BirdNET-Pi Enhanced</a> runs on a 3B+ and a Zero 2 W, and it still gets updates.</p>
+<p class="note">Do you already have BirdNET-Pi or BirdNET-Pi Enhanced on that Pi? Read <a href="moving.html">Moving from Enhanced</a> first. The same command moves your station.</p>
 </section>
 <section id="steps">
 <h2>Step by step</h2>
@@ -54,52 +54,52 @@
 <li><b>Localisation:</b> your nearest capital city, and your time zone.</li>
 <li><b>User:</b> a username and a password for the Pi. Write them down.</li>
 <li><b>Wi-Fi:</b> your network, unless you’ll use a cable.</li>
-<li><b>Remote access:</b> nothing to do here.</li>
-<li><b>Raspberry Pi Connect:</b> turn it on, and press <b>Open Raspberry Pi Connect</b>. Sign in there, or make a free account, then press <b>Create auth key and launch Raspberry Pi Imager</b>. This lets you open the Pi in your browser in step 3.</li></ul>
+<li><b>Remote access:</b> you can skip this.</li>
+<li><b>Raspberry Pi Connect:</b> turn it on and press <b>Open Raspberry Pi Connect</b>. Sign in or create a free account, then press <b>Create auth key and launch Raspberry Pi Imager</b>. This lets you open the Pi in your browser in step 3.</li></ul>
 <p>Then write the card.</p></li>
 <li><h3>Plug in the microphone and start the Pi</h3>
-<p>Do this within six hours, while its link to your Raspberry Pi account is still good. Give it a few minutes the first time. Outside is best for the microphone, out of the rain and the wind, and away from fans and air conditioners.</p></li>
+<p>Do this within six hours, because the Pi’s link to your Raspberry Pi account expires after that. The first start takes a few minutes. The microphone works best outside, sheltered from rain and wind and away from fans and air conditioners.</p></li>
 <li><h3>Open the Pi in your browser</h3>
-<p>Go to <a href="https://connect.raspberrypi.com">connect.raspberrypi.com</a> and sign in. Under <b>Devices</b>, press <b>Connect</b> next to your Pi. A window opens where you can type to it. <a href="help.html#not-listed">My Pi isn’t there</a></p></li>
+<p>Go to <a href="https://connect.raspberrypi.com">connect.raspberrypi.com</a> and sign in. Under <b>Devices</b>, press <b>Connect</b> next to your Pi. A window opens where you can type commands. <a href="help.html#not-listed">My Pi isn’t listed</a></p></li>
 <li><h3>Run the installer</h3>
-<p>Copy this line, paste it into that window with a right-click or Shift + Insert, and press Enter:</p><div class="cmd"><code>curl -fsSL https://zach7036.github.io/wrennie/get.sh | sudo bash</code></div>
-<p>If it asks for a password, it is the one you chose for the Pi. Nothing shows while you type it.</p>
-<p>It checks the computer, says what it will do, and waits for your yes. Most of the time goes to downloading, about 200 MB of it BirdNET. Keep the window open until it is done.</p></li>
+<p>Copy this command, paste it into that window with a right-click or Shift + Insert, and press Enter:</p><div class="cmd"><code>curl -fsSL https://zach7036.github.io/wrennie/get.sh | sudo bash</code></div>
+<p>If it asks for a password, enter the one you chose for the Pi. You won’t see anything while you type it.</p>
+<p>The installer checks your Pi, shows what it will do, and asks before it starts. Most of the time is spent downloading, including about 200 MB for BirdNET. Keep the window open until it’s done.</p></li>
 <li><h3>Open Wrennie</h3>
-<p>The installer ends with a link, like <code>http://wrennie.local:8390/setup#code=ABCD-2345</code>. Open it on any computer or phone on the same network as the Pi. Your setup code is already in it, so you only choose a name and a password. Five short steps later it is listening.</p></li>
+<p>The installer ends with a link, like <code>http://wrennie.local:8390/setup#code=ABCD-2345</code>. Open it on any computer or phone that’s on the same network as the Pi. Your setup code is already filled in, so you only need to choose a name and a password. After five short steps, your station is listening.</p></li>
 </ol>
 <details id="ssh"><summary>My Pi is already set up, or I’d rather use SSH</summary><div class="answer">
-<p>Open Terminal on a Mac, or PowerShell on Windows, and sign in with the Pi’s username and hostname. Then carry on from step 4.</p><div class="cmd"><code>ssh yourname@wrennie.local</code></div>
-<p>For a new card, turn on <b>Enable SSH</b> in Imager, under Remote access, with <b>Use password authentication</b>. You can leave Raspberry Pi Connect off.</p></div></details>
+<p>Open Terminal on a Mac or PowerShell on Windows, and sign in with the Pi’s username and hostname. Then continue from step 4.</p><div class="cmd"><code>ssh yourname@wrennie.local</code></div>
+<p>For a new card, turn on <b>Enable SSH</b> in Imager, under Remote access, and choose <b>Use password authentication</b>. You can leave Raspberry Pi Connect off.</p></div></details>
 </section>
 <section id="first-day">
 <h2>The first day</h2>
 <ul>
-<li><b>Set its location.</b> Setup asks for it, so Wrennie knows which birds are likely near you.</li>
+<li><b>Set your station’s location.</b> Setup asks for this so Wrennie knows which birds are likely near you.</li>
 <li><b>Try the microphone.</b> Settings → Listening has a three-second test, and Live shows the sound as it comes in.</li>
-<li><b>Give it a day.</b> You should see birds the first morning. Insights need a week or two to say something, and a season to say a lot.</li>
+<li><b>Give it a day.</b> You should see birds the first morning. Insights need a week or two of detections, and they get better over a whole season.</li>
 </ul>
 </section>
 <section id="check-first">
-<h2>Look before you run it</h2>
-<p>Running a line from a website as root takes trust. You can read the script first:</p>
+<h2>Read the script first</h2>
+<p>It’s a good idea to know what a command does before you run it. This one shows you the script without running it:</p>
 <div class="cmd"><code>curl -fsSL https://zach7036.github.io/wrennie/get.sh | less</code></div>
-<p>It downloads the newest release from GitHub, checks that it carries Wrennie’s signature, and refuses to run anything that doesn’t. The code is on <a href="https://github.com/zach7036/Wrennie">GitHub</a>.</p>
+<p>The script downloads the newest release from GitHub and checks Wrennie’s signature. It won’t run anything that isn’t signed. All of the code is on <a href="https://github.com/zach7036/Wrennie">GitHub</a>.</p>
 </section>
 <section id="updates">
 <h2>Updates</h2>
 <p>Wrennie checks for a new version every night and installs it automatically. It makes a backup first, and goes back to the old version if the new one doesn’t start properly. To install updates yourself instead, turn off “Install updates automatically” in Settings → Advanced.</p>
 </section>
 <section id="remove">
-<h2>Removing it</h2>
+<h2>Removing Wrennie</h2>
 <div class="cmd"><code>sudo bash /opt/wrennie/uninstall.sh</code></div>
-<p>It asks first, and keeps what your station heard unless you tell it otherwise. If it took over from BirdNET-Pi, that is started again before anything is removed.</p>
+<p>It asks first, and it keeps your station’s data unless you choose to delete it. If Wrennie took over from BirdNET-Pi, BirdNET-Pi is started again before anything is removed.</p>
 </section>
 </div></div></div>
 </main>
 <footer class="foot"><div class="wrap">
 <nav aria-label="More"><a href="features.html">Features</a><a href="install.html">Install</a><a href="moving.html">Moving from Enhanced</a><a href="compare.html">Compare</a><a href="away.html">Away from home</a><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="credits.html">Credits</a><a href="https://github.com/zach7036/Wrennie">GitHub</a><a href="https://zach7036.github.io/BirdNET-Pi-Enhanced-Version/">BirdNET-Pi Enhanced</a></nav>
-<p>Copyright 2026 Zach Waddle. Wrennie is source-available and free for noncommercial use, under the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial License 1.0.0</a>. Birds are named by BirdNET+ V3.0, from the K. Lisa Yang Center for Conservation Bioacoustics at the Cornell Lab of Ornithology and Chemnitz University of Technology. Wrennie isn’t made or endorsed by the BirdNET team.</p>
+<p>Copyright 2026 Zach Waddle. Wrennie is source-available and free for noncommercial use, under the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial License 1.0.0</a>. Birds are identified by BirdNET+ V3.0, from the K. Lisa Yang Center for Conservation Bioacoustics at the Cornell Lab of Ornithology and Chemnitz University of Technology. Wrennie isn’t made or endorsed by the BirdNET team.</p>
 </div></footer>
 <script src="assets/site.js" defer></script>
 </body>
