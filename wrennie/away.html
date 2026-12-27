@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Wrennie Away from Home with Tailscale</title>
+<meta name="description" content="Open your Wrennie station from anywhere, on your phone or computer, with Tailscale. No ports to open on your router.">
+<link rel="canonical" href="https://zach7036.github.io/wrennie/away.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wrennie">
+<meta property="og:title" content="Use Wrennie Away from Home with Tailscale">
+<meta property="og:description" content="Open your Wrennie station from anywhere, on your phone or computer, with Tailscale. No ports to open on your router.">
+<meta property="og:url" content="https://zach7036.github.io/wrennie/away.html">
+<meta property="og:image" content="https://zach7036.github.io/wrennie/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4efe3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1712" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="./"><svg viewBox="150 142 995 995" aria-hidden="true"><path fill-rule="evenodd" d="M228 818 L669 329 C714 279 766 255 821 255 C893 255 956 302 974 373 L1069 402 L974 457 L974 583 C974 709 894 818 785 818 L785 615 L590 818 Z M900 391 A33.5 33.5 0 1 0 833 391 A33.5 33.5 0 1 0 900 391 Z"/><path d="M590 818 H785 L610 1024 H414 Z"/></svg>Wrennie</a>
+<nav aria-label="Main"><a href="features.html">Features</a><a href="install.html">Install</a><a href="moving.html">Moving from Enhanced</a><a href="compare.html">Compare</a><a href="help.html">Help</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+<div class="page-head"><h1>Away from home</h1><p class="lede">Tailscale gives your station a private address that works anywhere, for you and nobody else. It is free for personal use.</p></div>
+<div class="read"><nav class="on-page" aria-label="On this page"><a href="#why">Why you need it</a><a href="#set-up">Setting it up</a><a href="#phone">On your phone’s home screen</a><a href="#others">Letting others in</a></nav><div class="words">
+<section id="why">
+<h2>Why you need it</h2>
+<p>At home, your station is at an address only your network knows. Tailscale lets your own phone and computer reach it when you’re out. You don’t need it for alerts: those come by phone or email wherever you are.</p>
+<p class="note look">Please don’t open a port on your router instead. That puts your station where everyone can try to get in.</p>
+</section>
+<section id="set-up">
+<h2>Setting it up</h2>
+<ol class="steps">
+<li><h3>Make a Tailscale account</h3><p>At <a href="https://tailscale.com">tailscale.com</a>. Install its app on your phone and sign in there.</p></li>
+<li><h3>Install it on the Pi</h3><p>Open the Pi with Raspberry Pi Connect or over SSH, as you did to install Wrennie. Then run these one at a time. The second shows a link: open it, and sign in with the same account.</p><div class="cmd"><code>curl -fsSL https://tailscale.com/install.sh | sh</code></div><div class="cmd"><code>sudo tailscale up</code></div></li>
+<li><h3>Give Wrennie its address</h3><div class="cmd"><code>sudo tailscale serve --bg 8390</code></div><p>The first time, it may show a link to turn on https. Open it, turn it on, and run the line again. It then prints an address that ends in <code>.ts.net</code>.</p></li>
+<li><h3>Open that address on your phone</h3><p>Tailscale has to be on. Sign in to Wrennie as you do at home.</p></li>
+<li><h3>Tell Wrennie about it</h3><p>Paste the address into Settings → Station → Its web address. Then the links in your alerts open from anywhere.</p></li>
+</ol>
+</section>
+<section id="phone">
+<h2>On your phone’s home screen</h2>
+<ul><li><b>iPhone or iPad:</b> in Safari, press Share, then Add to Home Screen. Open Wrennie from there.</li>
+<li><b>Android:</b> in Chrome, open the menu, then Add to Home screen or Install app.</li></ul>
+<p>From there, Wrennie can also send alerts to your phone itself: Settings → Your account → This device. They arrive even when Tailscale is off. Opening Wrennie away from home needs it on.</p>
+</section>
+<section id="others">
+<h2>Letting others in</h2>
+<p>To let family in, invite them to your Tailscale network, or share the Pi with their account from Tailscale’s website. They still need an account in Wrennie: Settings → People &amp; sharing.</p>
+</section>
+</div></div></div>
+</main>
+<footer class="foot"><div class="wrap">
+<nav aria-label="More"><a href="features.html">Features</a><a href="install.html">Install</a><a href="moving.html">Moving from Enhanced</a><a href="compare.html">Compare</a><a href="away.html">Away from home</a><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="credits.html">Credits</a><a href="https://github.com/zach7036/Wrennie">GitHub</a><a href="https://zach7036.github.io/BirdNET-Pi-Enhanced-Version/">BirdNET-Pi Enhanced</a></nav>
+<p>Copyright 2026 Zach Waddle. Wrennie is source-available and free for noncommercial use, under the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial License 1.0.0</a>. Birds are named by BirdNET+ V3.0, from the K. Lisa Yang Center for Conservation Bioacoustics at the Cornell Lab of Ornithology and Chemnitz University of Technology. Wrennie isn’t made or endorsed by the BirdNET team.</p>
+</div></footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -2,4 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://zach7036.github.io/sitemap.xml
+Sitemap: https://zach7036.github.io/wrennie/sitemap.xml
 Sitemap: https://zach7036.github.io/BirdNET-Pi-Enhanced-Version/sitemap.xml

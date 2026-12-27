@@ -1,0 +1,7 @@
+# The install script runs on Linux: its line endings must stay as they are, on any computer.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
+*.ico binary
