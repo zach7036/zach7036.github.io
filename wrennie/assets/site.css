@@ -129,7 +129,8 @@ p:last-child { margin-bottom: 0; }
 .small-page .btn:disabled { opacity: .5; cursor: default; }
 .small-page .steps { margin: 26px 0 0; }
 .small-page .steps > li { padding-bottom: 28px; }
-.small-page .topic { font: 400 14.5px/1.5 var(--code); color: var(--ink-2); overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+.small-page .steps + .small { margin-top: 0; }
+.small-page .sign { width: 1.35em; height: 1.35em; margin-left: .2em; vertical-align: -.27em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .small-page #told { padding: 12px 15px; border-radius: 12px; background: var(--ember-soft); color: var(--ember); font-size: 16px; }
 .small-page .bell-off { width: 1.25em; height: 1.25em; margin: 0 .1em; vertical-align: -.27em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 /* Edge keeps its question behind a sign at the start of the address bar: this points up at it from just below. */

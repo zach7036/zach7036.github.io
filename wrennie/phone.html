@@ -3,32 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bird alerts on this phone</title>
+<title>Bird Alerts</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f4efe3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1712" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?4cf9e34b">
+<link rel="stylesheet" href="assets/site.css?40c9b4f0">
+<link rel="manifest" href="phone.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Bird Alerts">
 </head>
 <body class="small-page">
 <main>
 <p class="brand"><svg viewBox="150 142 995 995" aria-hidden="true"><path fill-rule="evenodd" d="M228 818 L669 329 C714 279 766 255 821 255 C893 255 956 302 974 373 L1069 402 L974 457 L974 583 C974 709 894 818 785 818 L785 615 L590 818 Z M900 391 A33.5 33.5 0 1 0 833 391 A33.5 33.5 0 1 0 900 391 Z"/><path d="M590 818 H785 L610 1024 H414 Z"/></svg>Wrennie</p>
-<h1>Bird alerts on this phone</h1>
-<noscript><p class="lede">This page needs JavaScript. You can also open ntfy yourself, press +, and type the name under the code in Wrennie.</p></noscript>
-<ol class="steps" id="iphone" hidden>
-<li><h2>Get the free ntfy app</h2><a class="btn btn-ink" href="https://apps.apple.com/us/app/ntfy/id1625396347">Open the App Store</a></li>
-<li><h2>Copy your station’s channel</h2><button class="btn btn-line" id="copy" type="button" aria-live="polite">Copy</button><p class="topic"></p></li>
-<li><h2>Add it in ntfy</h2><p>Open ntfy and press <b>+</b>. Paste it where it asks for the topic name, and press <b>Subscribe</b>. If your phone asks about notifications, choose <b>Allow</b>.</p></li>
+<h1>Bird alerts on this <span class="device">phone</span></h1>
+<noscript><p class="lede">This page needs JavaScript.</p></noscript>
+<div id="iphone" hidden>
+<ol class="steps">
+<li><h2>Press Share <svg class="sign" viewBox="0 0 24 24" role="img" aria-label="(a square with an arrow pointing up)"><path d="M12 15V3M8 6.8 12 3l4 3.8M8 10H6v11h12V10h-2"/></svg></h2><p>It’s at the <span id="where">bottom</span> of the screen. If you don’t see it, press <b>•••</b> first.</p></li>
+<li><h2>Choose Add to Home Screen</h2><p>Scroll down the list to find it. Then press <b>Add</b>.</p></li>
+<li><h2>Open Bird Alerts from your Home Screen</h2><p>Press <b>Turn on alerts</b> there.</p></li>
 </ol>
-<ol class="steps" id="android" hidden>
-<li><h2>Get the free ntfy app</h2><a class="btn btn-ink" href="https://play.google.com/store/apps/details?id=io.heckel.ntfy">Open Google Play</a></li>
-<li><h2>Add your station to it</h2><a class="btn btn-line" id="add" href="#">Add to ntfy</a><p>If your phone asks about notifications, choose <b>Allow</b>.</p><p class="small">Nothing opened? In ntfy, press + and type this topic name:</p><p class="topic"></p></li>
-</ol>
-<p class="lede" id="then" hidden>Now go back to Wrennie and press <b>Send a test</b>.</p>
+<p class="small">Why an icon? Apple only lets a website send alerts once it’s on your Home Screen. The icon has to stay there.</p>
+</div>
+<div id="ask" hidden>
+<p class="lede">Your bird station would like to send you alerts.</p>
+<button class="btn btn-ink" id="turn-on" type="button">Turn on alerts</button>
+<p id="told" role="alert" hidden></p>
+<p id="next">Your <span class="device">phone</span> will ask if that’s OK. Choose <b>Allow</b>.</p>
+<p class="small">Stay on your home Wi-Fi until it’s done.</p>
+</div>
+<p class="lede" id="working" role="status" hidden>One moment…</p>
+<div id="finish" hidden>
+<p class="lede"><b>One more step:</b> your station’s own page connects this <span class="device">phone</span>, and sends a test alert here.</p>
+<a class="btn btn-ink" id="finish-it" href="#">Connect to my station</a>
+<p class="small">Did that page not open? Your <span class="device">phone</span> has to be on your home Wi-Fi.<span id="other-way"> If it is, <a id="other" href="#">try your station’s other address</a>.</span></p>
+</div>
+<div id="on" role="status" hidden>
+<p class="lede"><b>Alerts are on.</b> Your <span class="device">phone</span> hears from your station when a bird is news.</p>
+<a class="btn btn-ink" id="open" href="#">Open Wrennie</a>
+<p class="small">To choose which birds you hear about, or to stop the alerts, open Settings → Notifications in Wrennie.</p>
+</div>
+<p class="lede" id="too-old" hidden>This needs iOS 16.4 or newer. Update your <span class="device">phone</span>, or choose Email in Wrennie.</p>
+<p class="lede" id="other-browser" hidden>This browser can’t show alerts. Open this page in Chrome, or choose Email in Wrennie.</p>
 <p class="lede" id="not-a-phone" hidden>This page is for your phone. Point its camera at the code in Wrennie, under Settings → Notifications → My phone.</p>
 <p class="lede" id="no-code" hidden>This page opens from the code in Wrennie: Settings → Notifications → My phone.</p>
 </main>
-<script src="assets/phone.js?be78cd62"></script>
+<script src="assets/home.js?a728b04b"></script>
+<script src="assets/phone.js?56621b3c"></script>
 </body>
 </html>
