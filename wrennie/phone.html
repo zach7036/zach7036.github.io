@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f4efe3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1712" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?40c9b4f0">
+<link rel="stylesheet" href="assets/site.css?8fe2459d">
 <link rel="manifest" href="phone.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Bird Alerts">
@@ -21,9 +21,10 @@
 <noscript><p class="lede">This page needs JavaScript.</p></noscript>
 <div id="iphone" hidden>
 <ol class="steps">
-<li><h2>Press Share <svg class="sign" viewBox="0 0 24 24" role="img" aria-label="(a square with an arrow pointing up)"><path d="M12 15V3M8 6.8 12 3l4 3.8M8 10H6v11h12V10h-2"/></svg></h2><p>It’s at the <span id="where">bottom</span> of the screen. If you don’t see it, press <b>•••</b> first.</p></li>
-<li><h2>Choose Add to Home Screen</h2><p>Scroll down the list to find it. Then press <b>Add</b>.</p></li>
-<li><h2>Open Bird Alerts from your Home Screen</h2><p>Press <b>Turn on alerts</b> there.</p></li>
+<li id="by-menu" hidden><h2>Press <span id="dots" hidden><svg class="sign dots" viewBox="0 0 24 24" role="img" aria-label="(three dots)"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg> or </span><svg class="sign" viewBox="0 0 24 24" role="img" aria-label="(three lines)"><path d="M4 7h16M4 12h16M4 17h10"/></svg> next to the web address</h2><p>It’s at the bottom of the screen. Then press <svg class="sign" viewBox="0 0 24 24" role="img" aria-label="(a square with an arrow pointing up)"><path d="M12 15V3M8 6.8 12 3l4 3.8M8 10H6v11h12V10h-2"/></svg> <b>Share</b>.</p></li>
+<li id="by-share" hidden><h2>Press Share <svg class="sign" viewBox="0 0 24 24" role="img" aria-label="(a square with an arrow pointing up)"><path d="M12 15V3M8 6.8 12 3l4 3.8M8 10H6v11h12V10h-2"/></svg></h2><p>It’s at the <span id="where">bottom</span> of the screen. If you don’t see it, press <svg class="sign" viewBox="0 0 24 24" role="img" aria-label="(three lines)"><path d="M4 7h16M4 12h16M4 17h10"/></svg> or <svg class="sign dots" viewBox="0 0 24 24" role="img" aria-label="(three dots)"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg> next to the web address first.</p></li>
+<li><h2>Choose Add to Home Screen</h2><p>Scroll down the list to find it. <span id="keep-app" hidden>Leave <b>Open as Web App</b> on.</span> Then press <b>Add</b>.</p></li>
+<li class="then"><h2>Open the new icon</h2><p>Alerts aren’t on yet. Go to your Home Screen, open <b>Bird Alerts</b>, and press <b>Turn on alerts</b> there.</p><span class="home-icon" aria-hidden="true"><img src="assets/apple-touch-icon.png" alt="" width="60" height="60">Bird Alerts</span></li>
 </ol>
 <p class="small">Why an icon? Apple only lets a website send alerts once it’s on your Home Screen. The icon has to stay there.</p>
 </div>
@@ -51,6 +52,6 @@
 <p class="lede" id="no-code" hidden>This page opens from the code in Wrennie: Settings → Notifications → My phone.</p>
 </main>
 <script src="assets/home.js?a728b04b"></script>
-<script src="assets/phone.js?56621b3c"></script>
+<script src="assets/phone.js?ad6cf5ae"></script>
 </body>
 </html>

@@ -101,6 +101,11 @@ function finish() {
 
 document.querySelectorAll('.device').forEach((e) => { e.textContent = device; });
 if (ipad) $('where').textContent = 'top';
+// Where Safari keeps Share on an iPhone: behind three lines in 27, behind three dots in 26 (the lines came
+// later), and on the screen itself before that and in most other browsers.
+$(iphone && major >= 26 ? 'by-menu' : 'by-share').hidden = false;
+$('dots').hidden = major >= 27;
+$('keep-app').hidden = !(major >= 26);
 if (!setup) only('no-code');
 else if (!apple && !android) only('not-a-phone');
 else if (major && major * 100 + +minor < 1604) only('too-old');

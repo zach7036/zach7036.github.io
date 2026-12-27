@@ -131,6 +131,13 @@ p:last-child { margin-bottom: 0; }
 .small-page .steps > li { padding-bottom: 28px; }
 .small-page .steps + .small { margin-top: 0; }
 .small-page .sign { width: 1.35em; height: 1.35em; margin-left: .2em; vertical-align: -.27em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.small-page .steps .sign { margin: 0 .12em; }
+.small-page .sign.dots { stroke-width: 3; }
+.small-page .steps > .then { margin: 0 -14px 26px; padding: 20px 108px 20px 72px; border-radius: 20px; background: var(--deep); color: var(--on-deep); }
+.small-page .steps > .then::before { left: 14px; top: 17px; border-color: var(--gold); background: var(--gold); color: var(--on-gold); }
+.small-page .then p { margin: 0; color: var(--on-deep); }
+.small-page .home-icon { position: absolute; right: 16px; top: 50%; display: grid; justify-items: center; gap: 6px; width: 76px; transform: translateY(-50%); font-size: 12.5px; line-height: 1.2; white-space: nowrap; }
+.small-page .home-icon img { border-radius: 14px; box-shadow: 0 0 0 1px rgb(255 255 255 / .18); }
 .small-page #told { padding: 12px 15px; border-radius: 12px; background: var(--ember-soft); color: var(--ember); font-size: 16px; }
 .small-page .bell-off { width: 1.25em; height: 1.25em; margin: 0 .1em; vertical-align: -.27em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 /* Edge keeps its question behind a sign at the start of the address bar: this points up at it from just below. */
