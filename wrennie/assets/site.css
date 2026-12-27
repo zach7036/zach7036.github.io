@@ -131,6 +131,13 @@ p:last-child { margin-bottom: 0; }
 .small-page .steps > li { padding-bottom: 28px; }
 .small-page .topic { font: 400 14.5px/1.5 var(--code); color: var(--ink-2); overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
 .small-page #told { padding: 12px 15px; border-radius: 12px; background: var(--ember-soft); color: var(--ember); font-size: 16px; }
+.small-page .bell-off { width: 1.25em; height: 1.25em; margin: 0 .1em; vertical-align: -.27em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+/* Edge keeps its question behind a sign at the start of the address bar: this points up at it from just below. */
+.small-page .point { margin-bottom: 16px; padding: 16px 20px; border-radius: 16px; background: var(--deep); color: var(--on-deep); font-size: 19px; line-height: 1.45; }
+.small-page .point button { min-height: 40px; margin-top: 8px; padding: 0 18px; border: 0; border-radius: 99px; background: var(--gold); color: var(--on-gold); font: 650 16px/1 var(--sans); cursor: pointer; }
+.small-page.pointing main { padding-top: 144px; }
+.small-page.pointing .point { position: absolute; top: 16px; left: 8px; width: min(420px, 100% - 16px); margin: 0; }
+.small-page.pointing .point:not(#gone)::before { content: ""; position: absolute; left: 3px; top: -13px; border: solid transparent; border-width: 0 10px 14px; border-bottom-color: var(--deep); }
 .small-page [hidden] { display: none !important; }
 
 /* A command to copy */

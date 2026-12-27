@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f4efe3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1712" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?4cf9e34b">
 </head>
 <body class="small-page">
 <main>
@@ -20,12 +20,17 @@
 <p class="lede">Your station at <b id="where"></b> would like to show you alerts here.</p>
 <button class="btn btn-ink" id="turn-on" type="button">Turn on alerts</button>
 <p id="told" role="alert" hidden></p>
-<p>Your browser will ask if that’s OK. Choose <b>Allow</b>, and this window closes by itself.</p>
+<p id="next">Your browser will ask if that’s OK. Choose <b>Allow</b>, and this window closes by itself.</p>
+<p id="next-edge" hidden>Edge then shows a small crossed-out bell <svg class="bell-off" viewBox="0 0 24 24" role="img" aria-label="(a bell with a line through it)"><path d="M6 9a6 6 0 0 1 9.6-4.8M18 9c0 5 2 6.5 2 6.5H9M6 9c0 5-2 6.5-2 6.5h3M10 19a2.2 2.2 0 0 0 4 0M4 4l16 16"/></svg> at the start of the address bar. Press it, then press <b>Allow</b>, and this window closes by itself.</p>
+<div class="point" id="bell" role="alert" hidden><b>Press the crossed-out bell <svg class="bell-off" viewBox="0 0 24 24" role="img" aria-label="(a bell with a line through it)"><path d="M6 9a6 6 0 0 1 9.6-4.8M18 9c0 5 2 6.5 2 6.5H9M6 9c0 5-2 6.5-2 6.5h3M10 19a2.2 2.2 0 0 0 4 0M4 4l16 16"/></svg> <span class="up">just above</span>.</b> Then press <b>Allow</b>.</div>
+<div class="point" id="gone" role="alert" hidden>Edge shows its bell for only a few seconds. <button id="bell-again" type="button">Show it again</button></div>
+<div class="point" id="blocked" role="alert" hidden><b>Press the lock <span class="up">just above</span>.</b> Then switch <b>Notifications</b> on.</div>
+<p id="working" role="status" hidden>Allowed. Setting it up, which can take half a minute the first time.</p>
 <p class="small">Why this window? Browsers only allow alerts from secure websites, so Wrennie’s website asks for your station. Your alerts don’t go through it.</p>
 </div>
 <p class="lede" id="done" role="status" hidden>Alerts are on. You can close this window.</p>
 <p class="lede" id="lost" hidden>This page opens from your station: Settings → Notifications → This computer.</p>
 </main>
-<script src="assets/alerts.js"></script>
+<script src="assets/alerts.js?2ccd6aa9"></script>
 </body>
 </html>
