@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BirdNET+ V3.0 on a Raspberry Pi: What You Need to Know</title>
+<meta name="description" content="Run BirdNET+ V3.0 on a Raspberry Pi 4, 400 or 5 with Wrennie: how it differs from V2.4, which Pi it needs, and what its scores mean.">
+<link rel="canonical" href="https://zach7036.github.io/wrennie/birdnet-v3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wrennie">
+<meta property="og:title" content="BirdNET+ V3.0 on a Raspberry Pi: What You Need to Know">
+<meta property="og:description" content="Run BirdNET+ V3.0 on a Raspberry Pi 4, 400 or 5 with Wrennie: how it differs from V2.4, which Pi it needs, and what its scores mean.">
+<meta property="og:url" content="https://zach7036.github.io/wrennie/birdnet-v3.html">
+<meta property="og:image" content="https://zach7036.github.io/wrennie/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4efe3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1712" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="./"><svg viewBox="150 142 995 995" aria-hidden="true"><path fill-rule="evenodd" d="M228 818 L669 329 C714 279 766 255 821 255 C893 255 956 302 974 373 L1069 402 L974 457 L974 583 C974 709 894 818 785 818 L785 615 L590 818 Z M900 391 A33.5 33.5 0 1 0 833 391 A33.5 33.5 0 1 0 900 391 Z"/><path d="M590 818 H785 L610 1024 H414 Z"/></svg>Wrennie</a>
+<nav aria-label="Main"><a href="features.html">Features</a><a href="install.html">Install</a><a href="moving.html">Moving from Enhanced</a><a href="compare.html">Compare</a><a href="help.html">Help</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+<div class="page-head"><h1>BirdNET+ V3.0 on a Raspberry Pi</h1><p class="lede">BirdNET+ V3.0 is the newest BirdNET model. Wrennie runs it on your own Pi, day and night.</p></div>
+<div class="read"><nav class="on-page" aria-label="On this page"><a href="#new">What’s different from V2.4</a><a href="#which-pi">Which Raspberry Pi can run it</a><a href="#scores">What its scores mean</a><a href="#better">Is it more accurate?</a><a href="#get">How to get it</a></nav><div class="words">
+<section id="new">
+<h2>What’s different from V2.4</h2>
+<div class="scroll" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col"><span style="position:absolute;left:-999px">What</span></th><th scope="col">BirdNET V2.4</th><th scope="col">BirdNET+ V3.0</th></tr></thead><tbody>
+<tr><th scope="row">Bird species</th><td>More than 6,000</td><td>Nearly 10,000</td></tr>
+<tr><th scope="row">Runs in</th><td><a href="https://zach7036.github.io/BirdNET-Pi-Enhanced-Version/">BirdNET-Pi Enhanced</a></td><td>Wrennie</td></tr>
+<tr><th scope="row">Memory your Pi needs</th><td>Runs on boards with 1 GB or less</td><td>2 GB or more</td></tr>
+</tbody></table></div>
+<p>Both models were made by the BirdNET team at the Cornell Lab of Ornithology and Chemnitz University of Technology.</p>
+</section>
+<section id="which-pi">
+<h2>Which Raspberry Pi can run it</h2>
+<ul><li><b>4 GB of memory or more:</b> a Raspberry Pi 4, 400 or 5 uses the full version of the model.</li>
+<li><b>2 GB:</b> Wrennie starts with the light version. It needs less memory, and it’s a little less certain of what it hears.</li>
+<li><b>1 GB or less:</b> V3.0 doesn’t fit. This includes the 3B+ and the Zero 2 W. <a href="https://zach7036.github.io/BirdNET-Pi-Enhanced-Version/older-raspberry-pi.html">BirdNET-Pi Enhanced runs on those</a>.</li></ul>
+<p>Wrennie has been tested on a Raspberry Pi 5.</p>
+</section>
+<section id="scores">
+<h2>What its scores mean</h2>
+<p>BirdNET gives every detection a score. V3.0 scores the same call higher than V2.4 does, so a minimum score that worked well with V2.4 lets in too much with V3.0. Wrennie starts at 0.70. Keep that for a week before you change it.</p>
+<p>A high score isn’t proof. Wrennie also checks which birds are reported near you at that time of year, and asks you about a new bird that’s unusual for your area. <a href="features.html#sure">How Wrennie reduces false detections</a></p>
+</section>
+<section id="better">
+<h2>Is it more accurate?</h2>
+<p>It knows more birds, but no single number would be fair to both models. How well each one does depends on your yard and your microphone, and both make some mistakes. If you have BirdNET-Pi Enhanced, you can try Wrennie for a week and <a href="moving.html#back">go back</a> if you prefer the old one.</p>
+</section>
+<section id="get">
+<h2>How to get it</h2>
+<p>Wrennie downloads the model for you when you install it. If you already have BirdNET-Pi, your history, recordings and settings come with you.</p>
+<div class="row" style="margin-top:28px"><a class="btn btn-ink" href="install.html">Install Wrennie</a><a class="btn btn-line" href="moving.html">I have BirdNET-Pi</a></div>
+</section>
+</div></div></div>
+</main>
+<footer class="foot"><div class="wrap">
+<nav aria-label="More"><a href="features.html">Features</a><a href="install.html">Install</a><a href="moving.html">Moving from Enhanced</a><a href="compare.html">Compare</a><a href="birdnet-v3.html">BirdNET+ V3.0</a><a href="away.html">Away from home</a><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="credits.html">Credits</a><a href="https://github.com/zach7036/Wrennie">GitHub</a><a href="https://zach7036.github.io/BirdNET-Pi-Enhanced-Version/">BirdNET-Pi Enhanced</a></nav>
+<p>Copyright 2026 Zach Waddle. Wrennie is source-available and free for noncommercial use, under the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial License 1.0.0</a>. Birds are identified by BirdNET+ V3.0, from the K. Lisa Yang Center for Conservation Bioacoustics at the Cornell Lab of Ornithology and Chemnitz University of Technology. Wrennie isn’t made or endorsed by the BirdNET team.</p>
+</div></footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

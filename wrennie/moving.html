@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moving from BirdNET-Pi Enhanced to Wrennie</title>
-<meta name="description" content="How to move your BirdNET-Pi or BirdNET-Pi Enhanced station to Wrennie: what comes with you, what works differently, and how to go back.">
+<title>Move from BirdNET-Pi or BirdNET-Pi Enhanced to Wrennie</title>
+<meta name="description" content="How to move your BirdNET-Pi station to Wrennie, from Enhanced or another version: what comes with you, what works differently, and how to go back.">
 <link rel="canonical" href="https://zach7036.github.io/wrennie/moving.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wrennie">
-<meta property="og:title" content="Moving from BirdNET-Pi Enhanced to Wrennie">
-<meta property="og:description" content="How to move your BirdNET-Pi or BirdNET-Pi Enhanced station to Wrennie: what comes with you, what works differently, and how to go back.">
+<meta property="og:title" content="Move from BirdNET-Pi or BirdNET-Pi Enhanced to Wrennie">
+<meta property="og:description" content="How to move your BirdNET-Pi station to Wrennie, from Enhanced or another version: what comes with you, what works differently, and how to go back.">
 <meta property="og:url" content="https://zach7036.github.io/wrennie/moving.html">
 <meta property="og:image" content="https://zach7036.github.io/wrennie/assets/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -40,7 +40,7 @@
 <tr><th scope="row">Raspberry Pi 5</th><td>Yes. Wrennie has been tested on this model.</td></tr>
 <tr><th scope="row">Raspberry Pi 4 or 400, 2 GB or more</th><td>It should. With 2 GB, it uses the light version of BirdNET, which is a little less certain of what it hears.</td></tr>
 <tr><th scope="row">Raspberry Pi 4 with 1 GB</th><td>No. It doesn’t have enough memory.</td></tr>
-<tr><th scope="row">Raspberry Pi 3B+, Zero 2 W</th><td>No. Stay on Enhanced, which still gets updates.</td></tr>
+<tr><th scope="row">Raspberry Pi 3B+, Zero 2 W</th><td>No. <a href="https://zach7036.github.io/BirdNET-Pi-Enhanced-Version/older-raspberry-pi.html">Stay on Enhanced</a>, which still gets updates.</td></tr>
 </tbody></table></div>
 <p>You also need 64-bit Raspberry Pi OS, Bookworm or newer. If your Pi runs Bullseye, prepare a new card and move your station <a href="#new-pi">from a backup</a>.</p>
 </section>
@@ -50,8 +50,8 @@
 <ol><li>Update Enhanced to v2.9.0 or newer: Settings → System Controls → Update.</li>
 <li>Open <b>Settings → Move to Wrennie</b>. This page tells you whether your Pi can run Wrennie and what will happen.</li>
 <li>Press the button. The page shows its progress and opens Wrennie when it’s done.</li></ol>
-<h3>From a terminal</h3>
-<p>This also works for other versions of BirdNET-Pi. Sign in to the Pi over SSH or with Raspberry Pi Connect, and run this command:</p><div class="cmd"><code>curl -fsSL https://zach7036.github.io/wrennie/get.sh | sudo bash</code></div>
+<h3 id="other-versions">From another version of BirdNET-Pi</h3>
+<p>The installer can also move a station from <a href="https://github.com/Nachtzuster/BirdNET-Pi">Nachtzuster’s version</a>. <a href="https://github.com/mcguirepr89/BirdNET-Pi">Patrick McGuire’s original</a> should work too, but it hasn’t been tested. You don’t need to switch to Enhanced first. Sign in to the Pi over SSH or with Raspberry Pi Connect, and run this command. It works for Enhanced too:</p><div class="cmd"><code>curl -fsSL https://zach7036.github.io/wrennie/get.sh | sudo bash</code></div>
 <p>Your station stops listening for a few minutes while Wrennie takes over the microphone. After that, the address you already use opens Wrennie.</p>
 <p>Not ready to switch? This command installs Wrennie next to Enhanced, which keeps running. You can switch over later in Wrennie, under Settings → Advanced:</p><div class="cmd"><code>curl -fsSL https://zach7036.github.io/wrennie/get.sh | sudo bash -s -- --beside</code></div>
 </section>
@@ -96,7 +96,7 @@
 </div></div></div>
 </main>
 <footer class="foot"><div class="wrap">
-<nav aria-label="More"><a href="features.html">Features</a><a href="install.html">Install</a><a href="moving.html">Moving from Enhanced</a><a href="compare.html">Compare</a><a href="away.html">Away from home</a><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="credits.html">Credits</a><a href="https://github.com/zach7036/Wrennie">GitHub</a><a href="https://zach7036.github.io/BirdNET-Pi-Enhanced-Version/">BirdNET-Pi Enhanced</a></nav>
+<nav aria-label="More"><a href="features.html">Features</a><a href="install.html">Install</a><a href="moving.html">Moving from Enhanced</a><a href="compare.html">Compare</a><a href="birdnet-v3.html">BirdNET+ V3.0</a><a href="away.html">Away from home</a><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="credits.html">Credits</a><a href="https://github.com/zach7036/Wrennie">GitHub</a><a href="https://zach7036.github.io/BirdNET-Pi-Enhanced-Version/">BirdNET-Pi Enhanced</a></nav>
 <p>Copyright 2026 Zach Waddle. Wrennie is source-available and free for noncommercial use, under the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial License 1.0.0</a>. Birds are identified by BirdNET+ V3.0, from the K. Lisa Yang Center for Conservation Bioacoustics at the Cornell Lab of Ornithology and Chemnitz University of Technology. Wrennie isn’t made or endorsed by the BirdNET team.</p>
 </div></footer>
 <script src="assets/site.js" defer></script>
