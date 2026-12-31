@@ -110,7 +110,7 @@ p:last-child { margin-bottom: 0; }
 .middle h2 { margin-bottom: 14px; }
 
 /* Alerts: the words and the three steps beside a phone's lock screen, drawn here with an alert or two on it. */
-.tell { padding: clamp(40px, 4.4vw, 60px) 0 clamp(52px, 5vw, 72px); }
+.tell { padding: clamp(40px, 4.4vw, 60px) 0 clamp(52px, 5vw, 72px); scroll-margin-top: 80px; }
 .tell .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: clamp(28px, 6vw, 90px); align-items: center; }
 .tell .says { max-width: 35em; }
 .tell h2 { margin-bottom: 14px; }
